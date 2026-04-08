@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sahana M.S. — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #07080d;
+  --bg2: #0f1018;
+  --card: #13141f;
+  --accent: #e8ff47;
+  --accent2: #ff4d6d;
+  --accent3: #47d3ff;
+  --text: #f2f0e8;
+  --muted: #7a7a90;
+  --border: rgba(255,255,255,0.06);
+  --glow-y: rgba(232,255,71,0.12);
+  --glow-r: rgba(255,77,109,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Familjen Grotesk',sans-serif;overflow-x:hidden;cursor:none;}
+#cur{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s,background .15s;}
+#cur-ring{position:fixed;width:32px;height:32px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .12s ease,opacity .2s;opacity:.4;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.025;pointer-events:none;z-index:0;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(7,8,13,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.1em;color:var(--accent);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--muted);font-size:.85rem;text-decoration:none;font-family:'Fira Code',monospace;letter-spacing:.05em;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{background:var(--accent);color:#07080d;font-family:'Fira Code',monospace;font-size:.8rem;font-weight:600;padding:.5rem 1.2rem;border:none;cursor:none;text-decoration:none;letter-spacing:.05em;transition:transform .15s,box-shadow .15s;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px var(--glow-y);}
+#hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;font-family:'Fira Code',monospace;font-size:.75rem;color:var(--accent);border:1px solid var(--accent);padding:.3rem .8rem;margin-bottom:1.5rem;animation:fadeUp .6s ease both;}
+.hero-tag span{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,7rem);line-height:.95;letter-spacing:.02em;animation:fadeUp .6s .1s ease both;}
+.hero-name span{color:var(--accent);}
+.hero-title{font-size:1.05rem;color:var(--muted);margin-top:1.2rem;line-height:1.7;animation:fadeUp .6s .2s ease both;}
+.hero-title strong{color:var(--text);}
+.hero-btns{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;animation:fadeUp .6s .3s ease both;}
+.btn-primary{background:var(--accent);color:#07080d;font-weight:700;padding:.75rem 1.8rem;text-decoration:none;font-size:.9rem;letter-spacing:.03em;transition:transform .15s,box-shadow .15s;cursor:none;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--glow-y);}
+.btn-secondary{border:1px solid var(--border);color:var(--text);padding:.75rem 1.8rem;text-decoration:none;font-size:.9rem;letter-spacing:.03em;transition:border-color .2s,color .2s;cursor:none;background:transparent;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;animation:fadeUp .6s .4s ease both;}
+.stat-card{background:var(--card);border:1px solid var(--border);padding:1.5rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;}
+.stat-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.stat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--glow-y),transparent);opacity:0;transition:opacity .2s;}
+.stat-card:hover::before{opacity:1;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--accent);line-height:1;}
+.stat-label{font-size:.8rem;color:var(--muted);margin-top:.3rem;font-family:'Fira Code',monospace;}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;}
+.blob1{width:500px;height:500px;background:var(--glow-y);top:-100px;right:-100px;opacity:.6;}
+.blob2{width:400px;height:400px;background:var(--glow-r);bottom:-100px;left:30%;opacity:.4;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+section{padding:6rem 3rem;position:relative;z-index:1;}
+.section-header{margin-bottom:3.5rem;}
+.section-tag{font-family:'Fira Code',monospace;font-size:.75rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.6rem;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:.02em;line-height:1;}
+.section-title em{color:var(--accent);font-style:normal;}
+.container{max-width:1200px;margin:0 auto;}
+.divider{height:1px;background:var(--border);margin:0;}
+#about{background:var(--bg);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.about-text p{color:var(--muted);line-height:1.85;margin-bottom:1.2rem;font-size:.95rem;}
+.about-text p strong{color:var(--text);}
+.about-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;}
+.tag{font-family:'Fira Code',monospace;font-size:.75rem;padding:.35rem .8rem;border:1px solid var(--border);color:var(--muted);transition:border-color .2s,color .2s;}
+.tag:hover{border-color:var(--accent);color:var(--accent);}
+.edu-timeline{display:flex;flex-direction:column;gap:1.5rem;}
+.edu-item{background:var(--card);border:1px solid var(--border);padding:1.4rem 1.6rem;position:relative;border-left:3px solid var(--accent);transition:transform .2s;}
+.edu-item:hover{transform:translateX(4px);}
+.edu-year{font-family:'Fira Code',monospace;font-size:.72rem;color:var(--accent);margin-bottom:.4rem;}
+.edu-degree{font-size:.95rem;font-weight:600;margin-bottom:.2rem;}
+.edu-school{font-size:.82rem;color:var(--muted);}
+.edu-note{font-size:.78rem;color:var(--accent2);margin-top:.4rem;font-family:'Fira Code',monospace;}
+#skills{background:var(--bg2);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.skill-group{background:var(--card);border:1px solid var(--border);padding:1.8rem;transition:border-color .2s,transform .2s;}
+.skill-group:hover{border-color:var(--accent);transform:translateY(-3px);}
+.skill-group-title{font-family:'Fira Code',monospace;font-size:.78rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem;}
+.skill-group-title::before{content:'';display:block;width:20px;height:2px;background:var(--accent);}
+.skill-items{display:flex;flex-wrap:wrap;gap:.5rem;}
+.skill-pill{font-size:.8rem;padding:.3rem .75rem;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text);transition:background .2s,border-color .2s;}
+.skill-pill:hover{background:rgba(232,255,71,0.08);border-color:var(--accent);}
+#projects{background:var(--bg);}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem;}
+.project-card{background:var(--card);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:border-color .25s,transform .25s;display:flex;flex-direction:column;}
+.project-card:hover{border-color:var(--accent);transform:translateY(-5px);}
+.project-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--glow-y),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none;}
+.project-card:hover::after{opacity:1;}
+.project-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(232,255,71,0.06);position:absolute;top:.5rem;right:1rem;line-height:1;}
+.project-badge{display:inline-flex;align-items:center;gap:.4rem;font-family:'Fira Code',monospace;font-size:.7rem;padding:.25rem .65rem;border:1px solid;margin-bottom:1rem;position:relative;z-index:1;}
+.badge-live{border-color:var(--accent);color:var(--accent);}
+.badge-progress{border-color:var(--accent3);color:var(--accent3);}
+.badge-ml{border-color:var(--accent2);color:var(--accent2);}
+.badge-award{border-color:#3dc5ff;color:#ffd93d;}
+.project-title{font-size:1.2rem;font-weight:700;margin-bottom:.6rem;position:relative;z-index:1;}
+.project-desc{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;position:relative;z-index:1;flex:1;}
+.project-features{margin-bottom:1.2rem;position:relative;z-index:1;}
+.project-features li{font-size:.8rem;color:var(--muted);margin-bottom:.3rem;padding-left:1rem;position:relative;list-style:none;}
+.project-features li::before{content:'▸';position:absolute;left:0;color:var(--accent);}
+.project-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem;position:relative;z-index:1;}
+.stack-tag{font-family:'Fira Code',monospace;font-size:.7rem;padding:.2rem .55rem;background:rgba(255,255,255,0.05);color:var(--muted);}
+.project-links{display:flex;gap:.8rem;position:relative;z-index:1;margin-top:auto;}
+.project-link{font-family:'Fira Code',monospace;font-size:.75rem;text-decoration:none;padding:.4rem .9rem;border:1px solid var(--border);color:var(--muted);transition:border-color .2s,color .2s;}
+.project-link:hover{border-color:var(--accent);color:var(--accent);}
+.project-link.primary{background:var(--accent);color:#07080d;border-color:var(--accent);font-weight:600;}
+.project-link.primary:hover{box-shadow:0 4px 20px var(--glow-y);}
+.hackathon-placeholder{border:2px dashed rgba(232,255,71,0.2);background:rgba(232,255,71,0.02);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.8rem;min-height:280px;}
+.hackathon-placeholder .ph-icon{font-size:2.5rem;}
+.hackathon-placeholder p{font-size:.85rem;color:var(--muted);max-width:220px;line-height:1.6;}
+.hackathon-placeholder strong{font-family:'Fira Code',monospace;font-size:.82rem;color:var(--accent);}
+#experience{background:var(--bg2);}
+.exp-list{display:flex;flex-direction:column;gap:1.5rem;}
+.exp-card{background:var(--card);border:1px solid var(--border);padding:2rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;transition:border-color .2s,transform .2s;}
+.exp-card:hover{border-color:var(--accent);transform:translateX(4px);}
+.exp-icon{width:52px;height:52px;background:rgba(232,255,71,0.08);border:1px solid rgba(232,255,71,0.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.exp-role{font-size:1rem;font-weight:700;margin-bottom:.2rem;}
+.exp-company{font-size:.85rem;color:var(--accent);font-family:'Fira Code',monospace;margin-bottom:.4rem;}
+.exp-date{font-size:.75rem;color:var(--muted);font-family:'Fira Code',monospace;margin-bottom:.8rem;}
+.exp-points{list-style:none;}
+.exp-points li{font-size:.85rem;color:var(--muted);padding-left:1rem;position:relative;margin-bottom:.35rem;line-height:1.6;}
+.exp-points li::before{content:'→';position:absolute;left:0;color:var(--accent);}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;}
+.exp-tag{font-family:'Fira Code',monospace;font-size:.7rem;padding:.2rem .55rem;background:rgba(255,255,255,0.04);color:var(--muted);}
+#achievements{background:var(--bg);}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.ach-card{background:var(--card);border:1px solid var(--border);padding:1.8rem;transition:border-color .2s,transform .2s;position:relative;overflow:hidden;}
+.ach-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.ach-emoji{font-size:2rem;margin-bottom:.8rem;display:block;}
+.ach-title{font-size:.95rem;font-weight:700;margin-bottom:.4rem;}
+.ach-sub{font-size:.82rem;color:var(--muted);line-height:1.6;}
+.ach-year{font-family:'Fira Code',monospace;font-size:.7rem;color:var(--accent);margin-top:.8rem;}
+.certs-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem;}
+.cert-badge{font-family:'Fira Code',monospace;font-size:.75rem;padding:.4rem 1rem;border:1px solid rgba(71,211,255,0.3);color:var(--accent3);background:rgba(71,211,255,0.05);}
+.upcoming-badge{border:2px dashed rgba(232,255,71,0.2);padding:1.5rem 1.8rem;display:flex;gap:1rem;align-items:center;margin-top:1.5rem;}
+.upcoming-badge span{font-size:1.5rem;}
+.upcoming-badge div p{font-size:.85rem;color:var(--muted);margin-top:.2rem;}
+.upcoming-badge div strong{font-size:.9rem;color:var(--accent);}
+#contact{background:var(--bg2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:1rem;}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;background:var(--card);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s;}
+.contact-item:hover{border-color:var(--accent);transform:translateX(4px);}
+.contact-item-icon{font-size:1.2rem;width:40px;text-align:center;flex-shrink:0;}
+.contact-item-label{font-family:'Fira Code',monospace;font-size:.7rem;color:var(--muted);margin-bottom:.2rem;}
+.contact-item-val{font-size:.88rem;}
+.contact-form{display:flex;flex-direction:column;gap:1rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{display:flex;flex-direction:column;gap:.4rem;}
+.form-group label{font-family:'Fira Code',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.05em;}
+.form-group input,.form-group textarea{background:var(--card);border:1px solid var(--border);color:var(--text);padding:.75rem 1rem;font-family:'Familjen Grotesk',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;resize:none;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent);}
+.form-group textarea{min-height:120px;}
+.form-submit{background:var(--accent);color:#07080d;font-weight:700;padding:.85rem;border:none;cursor:none;font-size:.9rem;letter-spacing:.05em;font-family:'Familjen Grotesk',sans-serif;transition:transform .15s,box-shadow .15s;}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--glow-y);}
+.form-msg{display:none;font-family:'Fira Code',monospace;font-size:.78rem;color:var(--accent);padding:.6rem;border:1px solid var(--accent);text-align:center;}
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--accent);letter-spacing:.1em;}
+.footer-copy{font-size:.8rem;color:var(--muted);}
+.footer-links{display:flex;gap:1.2rem;}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s;}
+.footer-links a:hover{color:var(--accent);}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  #hero{padding:7rem 1.5rem 3rem;}
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem;}
+  section{padding:4rem 1.5rem;}
+  footer{padding:1.5rem;}
+  .form-row{grid-template-columns:1fr;}
+  .exp-card{grid-template-columns:1fr;}
+  .exp-icon{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SMS.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:sahanamsirsi0@gmail.com" class="nav-cta">Hire Me →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag"><span></span> Available for Opportunities</div>
+      <h1 class="hero-name">Sahana<br/><span>Manjunath.Sirsi.</span></h1>
+      <p class="hero-title">
+        <strong>Information Science & Engineering</strong> student at Jain Institute of Technology, Davangere.<br/>
+        Building AI-powered apps, full-stack solutions & real-world software that matters.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">1st</div>
+        <div class="stat-label">// Academic Rank<br/>All Semesters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">// Projects Built</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2×</div>
+        <div class="stat-label">// Award Winner</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">// Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-header">
+          <div class="section-tag">// 01 — About</div>
+          <h2 class="section-title">The Person<br/><em>Behind The Code</em></h2>
+        </div>
+        <div class="about-text">
+          <p>Hi, I'm <strong>Sahana Manjunath Sirsi</strong> — a 3rd Year B.E. ISE student with a deep passion for building software that solves real-world problems.</p>
+          <p>My focus spans <strong>AI/ML, full-stack web development, and data-driven applications</strong>. From a multilingual AI healthcare assistant to an award-winning Java web app, I love turning ideas into working products.</p>
+          <p>I'm consistently <strong>ranked 1st in my department</strong> across all semesters, an active <strong>IEEE Member</strong>, and always chasing the next challenge — whether that's a hackathon, an open-source contribution, or a new tech stack.</p>
+          <p>📍 Davangere, Karnataka &nbsp;|&nbsp; 📞 +91 7975587399</p>
+        </div>
+        <div class="about-tags">
+          <span class="tag">AI/ML</span>
+          <span class="tag">Web Dev</span>
+          <span class="tag">Full Stack</span>
+          <span class="tag">Problem Solver</span>
+          <span class="tag">Open Source</span>
+          <span class="tag">CyberSecurity</span>
+          <span class="tag">DSA</span>
+          <span class="tag">Cloud</span>
+          <span class="tag">Women in Tech</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-tag" style="margin-bottom:1.2rem;">// Education</div>
+        <div class="edu-timeline">
+          <div class="edu-item">
+            <div class="edu-year">2023 — 2027 (Expected)</div>
+            <div class="edu-degree">B.E. Information Science & Engineering</div>
+            <div class="edu-school">Jain Institute of Technology, Davangere</div>
+            <div class="edu-note">🏆 Ranked 1st — All Semesters · 3rd Year · 5th Sem</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">Completed 2023</div>
+            <div class="edu-degree">Pre-University (PUC) — Science (PCMB)</div>
+            <div class="edu-school">Sri Chaitanya PU College, Sirsi, Uttar Kannada</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">Completed 2021</div>
+            <div class="edu-degree">Secondary School — CBSE (Class 10)</div>
+            <div class="edu-school">Shriniketana CBSE School, Isloor, Sirsi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">// 02 — Skills</div>
+      <h2 class="section-title">Tech <em>Arsenal</em></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Programming Languages</div>
+        <div class="skill-items">
+          <span class="skill-pill">Python ★★★</span>
+          <span class="skill-pill">Java ★★☆</span>
+          <span class="skill-pill">C ★☆☆</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">TypeScript</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Web Development</div>
+        <div class="skill-items">
+          <span class="skill-pill">HTML ★★★</span>
+          <span class="skill-pill">CSS ★★☆</span>
+          <span class="skill-pill">React</span>
+          <span class="skill-pill">JSP</span>
+          <span class="skill-pill">Servlets</span>
+          <span class="skill-pill">Bootstrap</span>
+          <span class="skill-pill">Tailwind CSS</span>
+          <span class="skill-pill">shadcn-ui</span>
+          <span class="skill-pill">Vite</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">AI / ML</div>
+        <div class="skill-items">
+          <span class="skill-pill">Machine Learning</span>
+          <span class="skill-pill">NLP</span>
+          <span class="skill-pill">NumPy</span>
+          <span class="skill-pill">Pandas</span>
+          <span class="skill-pill">Scikit-learn</span>
+          <span class="skill-pill">TensorFlow.js</span>
+          <span class="skill-pill">ml5.js</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Tools & Frameworks</div>
+        <div class="skill-items">
+          <span class="skill-pill">MySQL</span>
+          <span class="skill-pill">MVC Architecture</span>
+          <span class="skill-pill">Git & GitHub</span>
+          <span class="skill-pill">VS Code</span>
+          <span class="skill-pill">NetBeans</span>
+          <span class="skill-pill">Supabase</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Core CS</div>
+        <div class="skill-items">
+          <span class="skill-pill">DBMS</span>
+          <span class="skill-pill">DSA</span>
+          <span class="skill-pill">OS</span>
+          <span class="skill-pill">Computer Networks</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Soft Skills</div>
+        <div class="skill-items">
+          <span class="skill-pill">Problem Solving</span>
+          <span class="skill-pill">Analytical Thinking</span>
+          <span class="skill-pill">Teamwork</span>
+          <span class="skill-pill">Learning Agility</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">// 03 — Projects</div>
+      <h2 class="section-title">Things I've <em>Built</em></h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-num">01</div>
+        <span class="project-badge badge-live">● Live</span>
+        <h3 class="project-title">HealthMate AI — WellnessTree</h3>
+        <p class="project-desc">A multilingual AI-powered women's health assistant with conversational AI, voice interaction, and image-based skin analysis. Designed to make healthcare guidance accessible and stigma-free.</p>
+        <ul class="project-features">
+          <li>AI Chat with text & voice support</li>
+          <li>Multilingual — English, Kannada, Hindi</li>
+          <li>AI-powered skin image analysis</li>
+          <li>Women's health modules: PCOS, Menstrual, Wellness</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">React</span><span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Tailwind CSS</span><span class="stack-tag">shadcn-ui</span>
+          <span class="stack-tag">Supabase</span><span class="stack-tag">Vite</span>
+        </div>
+        <div class="project-links">
+          <a href="https://wellnesstree-ai.lovable.app" target="_blank" class="project-link primary">Live Demo ↗</a>
+          <a href="https://github.com/SahanaManjunathSirsi0/healthmate-ai" target="_blank" class="project-link">GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">02</div>
+        <span class="project-badge badge-live">● Internship Project</span>
+        <h3 class="project-title">RideWise — Bike Demand Prediction</h3>
+        <p class="project-desc">An ML-powered web app predicting bike-sharing demand using weather and historical data. Built during the Infosys Virtual Internship to help fleet managers optimize resources.</p>
+        <ul class="project-features">
+          <li>Hourly & daily demand prediction</li>
+          <li>Interactive dashboard with smart alerts</li>
+          <li>CSV upload for custom data analysis</li>
+          <li>Real-time ML model predictions</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">React</span><span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Tailwind CSS</span><span class="stack-tag">Python</span>
+          <span class="stack-tag">ML Regression</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/SahanaManjunathSirsi0/bike-predictor-pro" target="_blank" class="project-link primary">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">03</div>
+        <span class="project-badge badge-award">🏆 Award Winner</span>
+        <h3 class="project-title">Resume Builder Web App</h3>
+        <p class="project-desc">A full-stack Java web application for creating professional resumes with 5 customizable templates. Won 1st Place at INNOVISTA — Advanced Java Mini Project Exhibition at JIT Davangere.</p>
+        <ul class="project-features">
+          <li>5 professional resume templates</li>
+          <li>MVC architecture for clean code separation</li>
+          <li>MySQL database for user data management</li>
+          <li>Dynamic resume generation from form inputs</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Java</span><span class="stack-tag">JSP</span>
+          <span class="stack-tag">MVC</span><span class="stack-tag">MySQL</span>
+          <span class="stack-tag">HTML</span><span class="stack-tag">CSS</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/SahanaManjunathSirsi0" target="_blank" class="project-link primary">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">04</div>
+        <span class="project-badge badge-ml">AI / Computer Vision</span>
+        <h3 class="project-title">Real-Time Object Detection</h3>
+        <p class="project-desc">A browser-based computer vision app that detects and classifies objects in real time using your webcam — powered entirely by ML models running client-side with no backend needed.</p>
+        <ul class="project-features">
+          <li>Real-time webcam-based object detection</li>
+          <li>Runs fully client-side — no server required</li>
+          <li>Pre-trained ML models via ml5.js</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">ml5.js</span>
+          <span class="stack-tag">TensorFlow.js</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/SahanaManjunathSirsi0" target="_blank" class="project-link primary">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">05</div>
+        <span class="project-badge badge-ml">ML / Data Science</span>
+        <h3 class="project-title">Student Performance Prediction</h3>
+        <p class="project-desc">An ML model that predicts student academic outcomes based on study habits, attendance, and socio-economic factors — helping educators identify at-risk students early and intervene.</p>
+        <ul class="project-features">
+          <li>Data preprocessing and feature engineering</li>
+          <li>Multiple ML models compared and evaluated</li>
+          <li>Supports early intervention by educators</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Scikit-learn</span>
+          <span class="stack-tag">Pandas</span>
+          <span class="stack-tag">NumPy</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/SahanaManjunathSirsi0" target="_blank" class="project-link primary">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card hackathon-placeholder reveal">
+        <div class="ph-icon">⚡</div>
+        <strong>Upcoming Hackathon Project</strong>
+        <p>Sahana is gearing up for an upcoming hackathon. This space will be updated with project details and results soon — stay tuned!</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">// 04 — Experience</div>
+      <h2 class="section-title">Where I've <em>Worked</em></h2>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-card reveal">
+        <div class="exp-icon">🏢</div>
+        <div>
+          <div class="exp-role">Virtual Intern — AI & Software Development</div>
+          <div class="exp-company">Infosys Springboard — Virtual Internship 6.0</div>
+          <div class="exp-date">📅 Remote</div>
+          <ul class="exp-points">
+            <li>Completed industry-oriented training in AI, ML, and Software Development with real-world business case studies.</li>
+            <li>Built the RideWise Bike Demand Prediction system as a core internship deliverable.</li>
+            <li>Strengthened problem-solving and coding skills through hands-on mentorship aligned with IT industry standards.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">Python</span><span class="exp-tag">Machine Learning</span>
+            <span class="exp-tag">Software Development</span><span class="exp-tag">AI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-icon">📡</div>
+        <div>
+          <div class="exp-role">Student Member</div>
+          <div class="exp-company">IEEE — Institute of Electrical and Electronics Engineers</div>
+          <div class="exp-date">📅 Active Member</div>
+          <ul class="exp-points">
+            <li>Active member staying connected with the latest technological advancements and innovations worldwide.</li>
+            <li>Networking with global engineering professionals and contributing to the broader tech community.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">Networking</span><span class="exp-tag">Tech Community</span><span class="exp-tag">Engineering</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">// 05 — Achievements</div>
+      <h2 class="section-title">Awards & <em>Recognition</em></h2>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card reveal">
+        <span class="ach-emoji">🥇</span>
+        <div class="ach-title">1st Place — Code Bytes Coding Quiz</div>
+        <div class="ach-sub">Outperformed 50+ participants in a competitive coding quiz at JIT Davangere, demonstrating strong problem-solving and logical reasoning skills.</div>
+        <div class="ach-year">Coding Club — Ctrl Alt Dlt · 2024</div>
+      </div>
+      <div class="ach-card reveal">
+        <span class="ach-emoji">🏆</span>
+        <div class="ach-title">1st Place — Advanced Java Mini Project Exhibition</div>
+        <div class="ach-sub">Recognized for the innovative Resume Builder project showcasing MVC architecture, JSP, and advanced Java at INNOVISTA, Dept. of ISE, JIT Davangere.</div>
+        <div class="ach-year">INNOVISTA · 2024–25</div>
+      </div>
+      <div class="ach-card reveal">
+        <span class="ach-emoji">🎓</span>
+        <div class="ach-title">Consistent Academic Topper</div>
+        <div class="ach-sub">Ranked 1st in the Department of Information Science & Engineering across all semesters at Jain Institute of Technology, Davangere.</div>
+        <div class="ach-year">2023 — Present</div>
+      </div>
+      <div class="ach-card reveal">
+        <span class="ach-emoji">📡</span>
+        <div class="ach-title">IEEE Member</div>
+        <div class="ach-sub">Active member of the Institute of Electrical and Electronics Engineers, connected to the global engineering community and latest tech innovations.</div>
+        <div class="ach-year">Active</div>
+      </div>
+    </div>
+
+    <div class="upcoming-badge reveal">
+      <span>⚡</span>
+      <div>
+        <strong>Upcoming: Hackathon Participation</strong>
+        <p>Sahana is gearing up for an upcoming hackathon. Results and details will be added here soon — watch this space!</p>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;" class="reveal">
+      <div class="section-tag" style="margin-bottom:1rem;">// Certifications</div>
+      <div class="certs-row">
+        <span class="cert-badge">🐍 Python</span>
+        <span class="cert-badge">🎨 CSS</span>
+        <span class="cert-badge">🗄️ DBMS</span>
+        <span class="cert-badge">🔢 DSA</span>
+        <span class="cert-badge">☕ Java</span>
+        <span class="cert-badge">🧠 AI/ML Fundamentals</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">// 06 — Contact</div>
+      <h2 class="section-title">Let's <em>Connect</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <p style="color:var(--muted);line-height:1.85;margin-bottom:2rem;font-size:.95rem;">
+          I'm actively looking for <strong style="color:var(--text)">internships, collaborations, and exciting tech projects</strong>. Whether you want to build something together or just say hi — my inbox is always open!
+        </p>
+        <div class="contact-info">
+          <a href="mailto:sahanamsirsi0@gmail.com" class="contact-item">
+            <span class="contact-item-icon">✉️</span>
+            <div><div class="contact-item-label">Email</div><div class="contact-item-val">sahanamsirsi0@gmail.com</div></div>
+          </a>
+          <a href="https://www.linkedin.com/in/sahana-manjunath-sirsi-4461762a9" target="_blank" class="contact-item">
+            <span class="contact-item-icon">💼</span>
+            <div><div class="contact-item-label">LinkedIn</div><div class="contact-item-val">sahana-manjunath-sirsi</div></div>
+          </a>
+          <a href="https://github.com/SahanaManjunathSirsi0" target="_blank" class="contact-item">
+            <span class="contact-item-icon">🐙</span>
+            <div><div class="contact-item-label">GitHub</div><div class="contact-item-val">SahanaManjunathSirsi0</div></div>
+          </a>
+          <div class="contact-item" style="cursor:default;">
+            <span class="contact-item-icon">📍</span>
+            <div><div class="contact-item-label">Location</div><div class="contact-item-val">Davangere, Karnataka, India</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name *</label>
+              <input type="text" id="fname" placeholder="Your name" required/>
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" id="femail" placeholder="your@email.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" id="fsubject" placeholder="What's this about?"/>
+          </div>
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea id="fmessage" placeholder="Tell me about the opportunity or project..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message →</button>
+          <div class="form-msg" id="formMsg">✓ Opening your email client...</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SMS.dev</div>
+  <div class="footer-copy">© 2026 Sahana Manjunath Sirsi · Built with passion 💛</div>
+  <div class="footer-links">
+    <a href="https://github.com/SahanaManjunathSirsi0" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/sahana-manjunath-sirsi-4461762a9" target="_blank">LinkedIn</a>
+    <a href="mailto:sahanamsirsi0@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button,.stat-card,.project-card,.ach-card,.contact-item,.skill-group').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='50px';ring.style.height='50px';ring.style.opacity='.7';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='32px';ring.style.height='32px';ring.style.opacity='.4';});
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Active nav
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur2='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur2=s.id;});
+  navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur2?'var(--accent)':'';});
+});
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('fname').value.trim();
+  const email=document.getElementById('femail').value.trim();
+  const msg=document.getElementById('fmessage').value.trim();
+  if(!name||!email||!msg)return;
+  const subject=document.getElementById('fsubject').value||'Portfolio Contact';
+  const body=`Name: ${name}\nEmail: ${email}\n\n${msg}`;
+  window.location.href=`mailto:sahanamsirsi0@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const msgEl=document.getElementById('formMsg');
+  msgEl.style.display='block';
+  setTimeout(()=>msgEl.style.display='none',4000);
+});
+</script>
+</body>
+</html>
