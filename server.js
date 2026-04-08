@@ -94,7 +94,11 @@ app.get('/api/messages', (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-    console.log(`Contact API endpoint: http://localhost:${PORT}/api/contact`);
-});
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`Server is running on http://localhost:${PORT}`);
+        console.log(`Contact API endpoint: http://localhost:${PORT}/api/contact`);
+    });
+}
+
+module.exports = app;
